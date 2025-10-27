@@ -35,6 +35,11 @@ def main():
             obj.draw(screen)
         updatable.update(dt)
 
+        for asteroid in asteroids:
+            if player.collision_check(asteroid):
+                print("Game over!")
+                pygame.quit()
+
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
